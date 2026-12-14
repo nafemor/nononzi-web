@@ -77,21 +77,21 @@
   .orbit{position:relative;width:min(560px,88vw);aspect-ratio:1;margin:40px auto 0}
   .dim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(30,23,38,.08)}
   .ring{position:absolute;inset:0}
-  .orb-ic{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:16px;background:#fff;
+  .orb-ic{position:absolute;transform:translate(-50%,-50%);width:var(--t,54px);height:var(--t,54px);border-radius:calc(var(--t,54px)*.3);background:#fff;
     border:1px solid rgba(30,23,38,.08);box-shadow:0 8px 20px rgba(30,23,38,.1);display:grid;place-items:center;color:var(--c,#7A5CFF);
     transition:box-shadow .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
   .orb-ic .g{display:grid;place-items:center}
-  .orb-ic svg{width:25px;height:25px;display:block}
+  .orb-ic svg{width:calc(var(--t,54px)*.47);height:calc(var(--t,54px)*.47);display:block}
   .orb-ic.spark,.orb-ic.lit{transform:translate(-50%,-50%) scale(1.2);color:var(--sp);box-shadow:0 0 0 2.5px var(--sp),0 0 24px 4px var(--sp);z-index:4}
   .orb-ic.fly{z-index:6;color:var(--sp);box-shadow:0 0 22px 5px var(--sp)}
-  .hub{position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%);border-radius:50%;
+  .hub{position:absolute;left:50%;top:50%;width:var(--hub,96px);height:var(--hub,96px);transform:translate(-50%,-50%);border-radius:50%;
     background:radial-gradient(circle at 50% 36%,#8E8CFF,#6E6CF0 54%,#4D8DFF);display:grid;place-items:center;
     box-shadow:0 14px 38px rgba(110,108,240,.45),0 0 0 6px rgba(110,108,240,.12)}
   .hub svg{width:60%;height:60%;display:block}
   .hub.pulse{animation:hubpulse .55s ease}
   @keyframes hubpulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.16)}}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @media(max-width:520px){.orb-ic{width:44px;height:44px;border-radius:13px}.orb-ic svg{width:21px;height:21px}.hub{width:78px;height:78px}}
+  @media(max-width:560px){section{padding:60px 0}.orbit{margin-top:24px}}
 
   .final{text-align:center}
   form{display:flex;gap:10px;max-width:460px;margin:30px auto 0;flex-wrap:wrap;justify-content:center}
@@ -224,8 +224,9 @@
     innerEls=INNER.map(k=>{const d=mkIcon(k,GREY,SPARK);rinEl.appendChild(d);return d;});
     outerEls=OUTER.map((k,i)=>{const col=SPECTRUM[i%SPECTRUM.length];const d=mkIcon(k,col,col);routEl.appendChild(d);return d;});
     const size=o.clientWidth,di=document.getElementById('dimIn'),doo=document.getElementById('dimOut');
-    di.style.width=di.style.height=(size*0.60)+'px';doo.style.width=doo.style.height=(size*0.94)+'px';place();}
-  function place(){const o=document.getElementById('orbit');if(!o)return;const size=o.clientWidth,c=size/2,rI=size*0.30,rO=size*0.47;
+    o.style.setProperty('--t',Math.round(size*0.097)+'px');o.style.setProperty('--hub',Math.round(size*0.205)+'px');
+    di.style.width=di.style.height=(size*0.58)+'px';doo.style.width=doo.style.height=(size*0.88)+'px';place();}
+  function place(){const o=document.getElementById('orbit');if(!o)return;const size=o.clientWidth,c=size/2,rI=size*0.29,rO=size*0.44;
     innerEls.forEach((el,i)=>{const a=angIn+(i/innerEls.length)*Math.PI*2-Math.PI/2;el.style.left=(c+rI*Math.cos(a))+'px';el.style.top=(c+rI*Math.sin(a))+'px';});
     outerEls.forEach((el,i)=>{const a=angOut+(i/outerEls.length)*Math.PI*2-Math.PI/2;el.style.left=(c+rO*Math.cos(a))+'px';el.style.top=(c+rO*Math.sin(a))+'px';});}
   buildOrbit();window.addEventListener('resize',buildOrbit);
