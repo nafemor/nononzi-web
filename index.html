@@ -108,7 +108,7 @@
 <body>
 <div class="bg"><div class="blob bl1"></div><div class="blob bl2"></div><div class="blob bl3"></div></div>
 <nav><div class="wrap nav">
-  <div class="brand"><span class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-size="25" font-weight="800" fill="#fff">n</text></svg></span>nononzi</div>
+  <div class="brand"><span class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="18.6" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-size="25" font-weight="800" fill="#fff">n</text></svg></span>nononzi</div>
   <a class="cta" href="#join">Join the waitlist</a>
 </div></nav>
 <div class="wrap">
@@ -161,7 +161,7 @@
   <p class="soft reveal">It all runs on your phone — you're always in control.</p>
 </div></section>
 <footer><div class="wrap foot">
-  <div class="brand"><span class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="20.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-size="25" font-weight="800" fill="#fff">n</text></svg></span>nononzi</div>
+  <div class="brand"><span class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="18.6" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-size="25" font-weight="800" fill="#fff">n</text></svg></span>nononzi</div>
   <div>Life's happening outside your screen.</div>
   <div>© 2026 Nononzi</div>
 </div></footer>
@@ -207,12 +207,13 @@
     mountain:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18l6-9 4 6 3-4 5 7z"/></g>',
     columns:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v8M10 9v8M14 9v8M19 9v8"/><path d="M3 20h18"/></g>',
     cup:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"/></g>',
-    compass:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g>'
+    compass:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g>',
+    question:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9.2a2.9 2.9 0 1 1 4.4 2.5c-.9.6-1.5 1.1-1.5 2.3"/></g><circle cx="12" cy="17.6" r="1.15" fill="currentColor"/>'
   };
   const SPECTRUM=['#7A5CFF','#9466FF','#C063D9','#FF6F9C','#FF8B7E','#FF9A3D','#E089C0','#A878F5']; // warm page spectrum
   const GREY='#A7A2B3', SPARK='#7A5CFF'; // signals rest muted, wake up in brand violet
   const INNER=['search','camera','mic','image','play','note'];
-  const OUTER=['columns','mountain','target','moon','heart','cup','film','compass'];
+  const OUTER=['columns','mountain','target','moon','heart','cup','question','compass'];
   function mkIcon(key,restC,sparkC){const d=document.createElement('div');d.className='orb-ic';
     d.style.setProperty('--c',restC);d.style.setProperty('--sp',sparkC);
     d.innerHTML='<span class="g"><svg viewBox="0 0 24 24">'+G[key]+'</svg></span>';return d;}
