@@ -233,7 +233,7 @@
   let last=0;
   function tick(ts){if(!last)last=ts;const dt=Math.min((ts-last)/1000,0.05);last=ts;
     angIn+=(2*Math.PI/66)*dt;angOut-=(2*Math.PI/90)*dt;place();requestAnimationFrame(tick);}
-  if(!reduce)requestAnimationFrame(tick);
+  requestAnimationFrame(tick);
 
   function flyToCenter(el){const o=document.getElementById('orbit');const oc=o.getBoundingClientRect();const r=el.getBoundingClientRect();
     const c=el.cloneNode(true);c.classList.remove('spark');c.classList.add('fly');
@@ -255,11 +255,11 @@
     setTimeout(()=>{hub.classList.add('pulse');setTimeout(()=>hub.classList.remove('pulse'),540);},1560);
     setTimeout(()=>{const o=outer[Math.floor(Math.random()*outer.length)];if(o){o.classList.add('lit');setTimeout(()=>o.classList.remove('lit'),2000);}},1900);
   }
-  if(!reduce){
-    let started=false;
-    const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;cycle();setInterval(cycle,5400);}});},{threshold:.3});
-    so.observe(document.getElementById('orbit'));
-  }
+  let started=false;
+  function startCycle(){if(started)return;started=true;cycle();setInterval(cycle,5400);}
+  const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)startCycle();});},{threshold:.2});
+  so.observe(document.getElementById('orbit'));
+  setTimeout(startCycle,4500);
 </script>
 </body>
 </html>
