@@ -154,11 +154,15 @@
   <div class="kicker reveal">Early access</div>
   <h2 class="reveal">Be first on Nononzi</h2>
   <p class="lead-p reveal">We're letting people in a few at a time. Leave your email and we'll tell you when it's your turn.</p>
-  <form class="reveal" action="mailto:hello@nononzi.app" method="post" enctype="text/plain">
+  <form class="reveal" id="waitForm">
+    <input type="hidden" name="access_key" value="3606ee38-f42d-4145-a9cf-148bded2ea74">
+    <input type="hidden" name="subject" value="New Nononzi waitlist signup">
+    <input type="hidden" name="from_name" value="Nononzi waitlist">
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
     <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
     <button class="b1" type="submit">Join the waitlist</button>
   </form>
-  <p class="soft reveal">It all runs on your phone — you're always in control.</p>
+  <p class="soft reveal" id="waitMsg">It all runs on your phone — you're always in control.</p>
 </div></section>
 <footer><div class="wrap foot">
   <div class="brand"><span class="mk"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="18.6" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-size="25" font-weight="800" fill="#fff">n</text></svg></span>nononzi</div>
@@ -168,6 +172,24 @@
 <script>
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // waitlist submit -> Web3Forms (no redirect, inline confirmation)
+  (function(){
+    const wf=document.getElementById('waitForm'); if(!wf) return;
+    wf.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const btn=wf.querySelector('button'); const msg=document.getElementById('waitMsg');
+      const orig=btn.textContent; btn.disabled=true; btn.textContent='Joining…';
+      try{
+        const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(wf)});
+        const j=await r.json();
+        if(j.success){
+          wf.innerHTML='<div style="font-weight:700;color:#1E1726;font-size:18px;padding:6px 0">You’re on the list ✓</div>';
+          if(msg) msg.textContent='We’ll email you the moment it’s your turn.';
+        }else{ btn.disabled=false; btn.textContent=orig; if(msg) msg.textContent='Hmm, that didn’t go through — please try again.'; }
+      }catch(err){ btn.disabled=false; btn.textContent=orig; if(msg) msg.textContent='Network hiccup — please try again.'; }
+    });
+  })();
   document.querySelectorAll('.card').forEach(c=>{
     c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       c.style.transform=`translateY(-6px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg)`;});
@@ -259,7 +281,7 @@
   function startCycle(){if(started)return;started=true;cycle();setInterval(cycle,5400);}
   const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)startCycle();});},{threshold:.2});
   so.observe(document.getElementById('orbit'));
-  setTimeout(startCycle,4500);
+  setTimeout(startCycle,4500); // fallback so it always runs, incl. reduced-motion / Low Power
 </script>
 </body>
 </html>
